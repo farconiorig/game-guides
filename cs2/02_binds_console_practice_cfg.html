@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Полезные бинды, консоль и тренировочный конфиг в CS2 — CS2</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <header class="guide-header">
+        <div class="meta-row">
+          <span class="badge">CS2</span>
+          <span>⏱ ~5 мин чтения</span>
+          <span>Автор: srakaspotila228</span>
+        </div>
+        <h1>Полезные бинды, консоль и тренировочный конфиг в CS2</h1>
+      </header>
+      <article class="content">
+<p>Старый конфиг из CS:GO ломается. Половина привычных строк вроде <code>r_cleardecals</code>, <code>net_graph 1</code> или старого <code>sv_grenade_trajectory</code> больше не работает: движок Source 2 иначе рисует следы пуль, иначе считает сетевые пакеты и предлагает встроенные аналоги. Проще один раз собрать чистый набор команд под актуальную версию игры.</p>
+<p>Сначала включи консоль разработчика в настройках и назначь удобную клавишу. По умолчанию стоит тильда. В разгар раунда ее легко задеть, поэтому многие переносят вызов подальше от единицы. Дальше убери лишний визуальный шум и выведи на экран только нужные индикаторы.</p>
+<h2>Базовые команды для интерфейса и телеметрии</h2>
+<p>Старый счетчик <code>cl_showfps 1</code> крупный и бьет по глазам. Встроенная телеметрия CS2 выглядит куда аккуратнее и заодно показывает пинг, время кадра и потери пакетов прямо в углу экрана. Включать ее удобно через меню настроек либо точными консольными строками:</p>
+<pre><code class="language-text">cl_hud_telemetry_frametime_show 2
+cl_hud_telemetry_ping_show 2
+cl_hud_telemetry_net_misdelivery_show 2
+r_show_build_info 0
+cl_use_opens_buy_menu 0
+cl_teamid_overhead_mode 2
+</code></pre>
+<p>Параметр <code>r_show_build_info 0</code> прячет надоедливую строку с номером сборки в углу. Отключение <code>cl_use_opens_buy_menu</code> спасает от неловких смертей на спавне: когда подбираешь оружие клавишей <code>E</code>, меню закупки перестает перекрывать весь обзор. А <code>cl_teamid_overhead_mode 2</code> постоянно подсвечивает силуэты и снаряжение тиммейтов сквозь стены, поэтому ты сразу видишь, у кого в команде остался пистолет-пулемет и кому пора сбросить винтовку.</p>
+<p>С радаром выручают две вещи. Команда <code>cl_radar_scale_dynamic true</code> автоматически меняет масштаб карты, когда нужно увидеть бомбу или тиммейтов на другом конце площадки. Если предпочитаешь ручной контроль, выставь статический <code>cl_radar_scale</code> и дополни его <code>cl_radar_square_with_scoreboard 1</code>, чтобы по нажатию Tab радар разворачивался в квадрат. Для любителей потемнее работает <code>r_fullscreen_gamma</code>, меняющая общую гамму картинки в стиле старой CS:GO, а для чистых скриншотов скинов можно забиндить скрытие интерфейса через <code>cl_drawhud 0</code> и <code>cl_drawhud 1</code>.</p>
+<h2>Удобные бинды для раунда</h2>
+<p>Назначать отдельные клавиши под каждую гранату теперь можно прямо в настройках управления, без старых длинных скриптов. Зато для мгновенного сброса бомбы без лишней суеты все еще выручает короткий алиас:</p>
+<pre><code class="language-text">alias &quot;+bomb&quot; &quot;slot5&quot;
+alias &quot;-bomb&quot; &quot;drop; lastinv&quot;
+bind &quot;g&quot; &quot;+bomb&quot;
+</code></pre>
+<p>Нажал кнопку, и персонаж мгновенно сбрасывает C4. Удобно. Похожим образом настраивается зум радара: в дыму на Nuke увеличенная мини-карта помогает не упереться в стенку и точно найти спуск в вентиляцию. А после финального счета быстрее вбить в консоль <code>disconnect</code> или <code>quit</code>, чем кликать через меню выхода.</p>
+<h2>Звук, прицел и снайперские настройки</h2>
+<p>В звуке важнее четкость шагов, чем басы. Ориентир простой: закрытые наушники или хорошие внутриканальные мониторы (IEM), отказ от тяжелых виртуальных микшеров и умеренная громкость голосового чата, чтобы крик тиммейта не заглушал диффуз. В настройках самой игры многие игроки уровня FACEIT 10 ставят профиль эквалайзера «Четкий» и изоляцию левого и правого каналов около 50%:</p>
+<pre><code class="language-text">snd_headphone_eq 1
+snd_spatialize_lerp 0.5
+</code></pre>
+<p>Прицел лучше держать статичным, компактным и без толстой обводки, выбрав яркий цвет, который не сливается с песком Mirage или зеленью Ancient. Огромное перекрестие перекрывает голову врага на дальних дистанциях. Для AWP и SSG пригодятся <code>cl_crosshair_sniper_width 2</code> (чуть толще линии сетки) и <code>cl_sniper_show_inaccuracy 0</code>, если раздражает размытие точности при движении. Модель оружия тоже часто опускают ниже и глубже, чтобы освободить центр экрана: например, <code>viewmodel_fov 68</code>, <code>viewmodel_offset_x 2.5</code>, <code>viewmodel_offset_y -1</code> и <code>viewmodel_offset_z -1.5</code>.</p>
+<h2>Тренировочный конфиг для раскидок</h2>
+<p>Вбивать десять команд вручную перед каждой разминкой бессмысленно. Перейди в папку установки игры по пути <code>game/csgo/cfg/</code>, создай обычный текстовый файл и сохрани его под именем <code>practice.cfg</code>, выбрав тип «Все файлы». Запусти любую карту в режиме тренировки, открой консоль и введи <code>exec practice</code>.</p>
+<pre><code class="language-text">sv_cheats 1
+mp_warmup_end
+mp_freezetime 0
+mp_roundtime 60
+mp_roundtime_defuse 60
+mp_ignore_round_win_conditions 1
+sv_infinite_ammo 1
+ammo_grenade_limit_total 5
+mp_maxmoney 60000
+mp_startmoney 60000
+mp_buytime 9999
+mp_buy_anywhere 1
+bot_kick
+sv_showimpacts 1
+sv_showimpacts_time 10
+sv_grenade_trajectory_prac_pipreview 1
+sv_grenade_trajectory_prac_trailtime 8
+bind &quot;p&quot; &quot;noclip&quot;
+bind &quot;v&quot; &quot;sv_rethrow_last_grenade&quot;
+bind &quot;n&quot; &quot;ent_fire smokegrenade_projectile kill&quot;
+mp_restartgame 1
+</code></pre>
+<p>Команда <code>sv_grenade_trajectory_prac_pipreview 1</code> заменяет старую линию полета и открывает окошко предпросмотра точки падения в углу экрана. Бинд на <code>V</code> повторно кидает последнюю гранату. Спокойно отойди за угол и проверь, слепит ли флешка нужную позицию. Клавиша <code>N</code> мгновенно гасит дым без двадцатисекундного ожидания.</p>
+<p>С ботами та же история. Заспавнь манекен, сними свои координаты через <code>getpos</code>, затем включи <code>bot_mimic 1</code>, чтобы бот повторил твой поворот, и сбрось через <code>bot_mimic 0</code>, когда он встанет точно под нужным углом. После правки конфига перепроверь, что файл называется именно <code>practice.cfg</code>, а не <code>practice.cfg.txt</code>. Частая мелочь, из-за которой игра не видит скрипт при вводе <code>exec practice</code>.</p>
+<h2>Источники</h2>
+<ul>
+<li>ukko — «Useful Commands and Binds in CS2 | Practice config»: <a href="https://www.youtube.com/watch?v=Z5OIczpY4n0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Z5OIczpY4n0</a></li>
+<li>Ozzny CS2 News — «The BEST Console Commands You NEED To Use in CS2 (2026)»: <a href="https://www.youtube.com/watch?v=Za7rQBqUa5s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Za7rQBqUa5s</a></li>
+<li>SebGaming — «CS2 Best Settings in 2026(Level 10 Faceit Setup)»: <a href="https://www.youtube.com/watch?v=r5xlYB1SusM" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=r5xlYB1SusM</a></li>
+</ul>
+      </article>
+      <footer class="guide-footer">
+        Автор: srakaspotila228 &bull; Сохраните ссылку в закладки — гайд обновляется по этому же адресу.
+      </footer>
+    </div>
+  </main>
+<script>
+document.querySelectorAll('article pre').forEach(function (pre) {
+  var wrap = document.createElement('div');
+  wrap.className = 'code-block';
+  pre.parentNode.insertBefore(wrap, pre);
+  wrap.appendChild(pre);
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-btn';
+  btn.textContent = 'Копировать';
+  btn.addEventListener('click', function () {
+    var text = pre.innerText || pre.textContent || '';
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = 'Скопировано';
+      btn.classList.add('copied');
+      setTimeout(function () {
+        btn.textContent = 'Копировать';
+        btn.classList.remove('copied');
+      }, 1600);
+    }).catch(function () {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Выделено';
+      setTimeout(function () { btn.textContent = 'Копировать'; }, 1600);
+    });
+  });
+  wrap.appendChild(btn);
+});
+</script>
+
+</body>
+</html>

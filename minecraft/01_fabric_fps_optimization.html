@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Буст FPS в Minecraft 1.21+ на Fabric без потери картинки — Minecraft (Java 1.21+)</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <header class="guide-header">
+        <div class="meta-row">
+          <span class="badge">Minecraft (Java 1.21+)</span>
+          <span>⏱ ~5 мин чтения</span>
+          <span>Автор: srakaspotila228</span>
+        </div>
+        <h1>Буст FPS в Minecraft 1.21+ на Fabric без потери картинки</h1>
+      </header>
+      <article class="content">
+<p>Ванильный Minecraft 1.21 часто тормозит даже на бодром железе. Причина проста. Движок игры годами тянул старый код рендеринга, однопоточную загрузку чанков и лишнюю работу с памятью. Сборка на загрузчике Fabric убирает эти тормоза и оставляет картинку полностью оригинальной.</p>
+<p>Никаких мыльных текстур. Дальность прорисовки резать тоже не придётся. Хорошо подобранный набор модов спокойно удваивает или утраивает частоту кадров, а заодно снимает микрофризы во время исследования мира. По данным автора канала ReytGood, один только Sodium способен дать прирост FPS на 200–300% по сравнению с чистым клиентом, причём без конфликтов, которыми раньше славился OptiFine.</p>
+<h2>Установка базы Fabric</h2>
+<p>Перед любыми модами оптимизации нужно поставить сам загрузчик и пару вспомогательных файлов. Всё делается за пять минут, если строго соблюдать версию игры (например, 1.21.4 или 1.21.10).</p>
+<ol>
+<li>Скачайте универсальный <code>.jar</code> установщика Fabric Loader, выберите нужную версию Minecraft и нажмите установку.</li>
+<li>Загрузите с Modrinth мод Fabric API строго под ту же версию игры.</li>
+<li>Откройте папку <code>.minecraft/mods</code> (на Windows через <code>%appdata%</code>) и перекиньте туда <code>.jar</code> файл.</li>
+<li>Добавьте Cloth Config API и Mod Menu, чтобы менять настройки прямо из меню без правки текстовых конфигов.</li>
+<li>Поставьте лёгкий счётчик кадров вроде FPS Display. Стандартный экран <code>F3</code> сам просаживает FPS, поэтому точные замеры с ним невозможны.</li>
+</ol>
+<p>Запустите игру один раз через профиль Fabric Loader. Проверили, что кнопка модов появилась? Значит, основа готова.</p>
+<h2>Оптимизация рендеринга и видеокарты</h2>
+<p>Главный прирост даёт <strong>Sodium</strong>. Он переписывает графический пайплайн игры под современный OpenGL и выкидывает устаревший код отрисовки. Именно после него исчезают резкие просадки при повороте камеры. Кстати, если планируете позже подключить шейдеры, Sodium отлично сочетается с модами под них.</p>
+<p>В пару к нему ставят <strong>ImmediatelyFast</strong>. В людных зонах, на фермах мобов и рядом со складами сундуков видеокарта захлёбывается от тысяч мелких команд отрисовки. ImmediatelyFast группирует их в крупные пакеты, разгружая видеочип. Меньше вызовов. Выше стабильность кадра.</p>
+<p>Третье звено графики отвечает за лишнюю геометрию. Ванильный клиент упорно рисует мобов за стенами, блоки внутри гор и прочие невидимые объекты. <strong>Entity Culling</strong> проверяет линию видимости и отсекает всё, что скрыто от глаз игрока. На сложных базах со множеством сущностей разница чувствуется сразу.</p>
+<h2>Разгрузка процессора, памяти и мира</h2>
+<p>Одной видеокарты мало. Когда падает TPS или мир дёргается на бегу, упирается уже процессор или оперативка. Здесь включается <strong>Lithium</strong>, оптимизирующий физику, искусственный интеллект мобов, обновления блоков и тики чанков. Ванильные механики он не ломает. По оценкам в гайде ReytGood, время обработки тика способно сократиться до 45%, причём эффект работает одновременно на клиенте и на сервере.</p>
+<p>Оперативную память спасает <strong>FerriteCore</strong>. По умолчанию игра хранит множество повторяющихся моделей и состояний блоков, раздувая кучу в памяти. Мод вычищает дубликаты. На сборках с десятками модов потребление ОЗУ падает очень заметно, а паузы сборки мусора становятся короче.</p>
+<p>За быструю прогрузку территорий отвечают <strong>C2ME</strong> и <strong>Noisium</strong>. Стандартный клиент строит чанки в одном потоке. Даже если у вас восемь ядер, семь из них простаивают. C2ME (Concurrent Chunk Management Engine) распределяет генерацию между всеми потоками процессора, поэтому полёты на элитрах перестают упираться в пустую границу мира. Noisium тихо ускоряет математику шумов при расчёте рельефа и биомов. Форма гор остаётся прежней.</p>
+<p>Остаётся пара штрихов. <strong>Krypton</strong> оптимизирует сетевые пакеты и снижает нагрузку при игре на многопользовательских серверах. А <strong>Dynamic FPS</strong> пригодится владельцам ноутбуков: стоит свернуть окно или уйти в AFK, как мод сбрасывает лимит кадров, чтобы кулеры перестали выть. Можно отдельно задать лимит для активного окна, фона, простоя и режима от батареи.</p>
+<h2>Выделение оперативной памяти</h2>
+<p>Давать Minecraft всю свободную память вредно. Слишком большая куча заставляет сборщик мусора дольше перебирать объекты, из-за чего появляются внезапные рывки раз в несколько секунд. Маленький лимит тоже плох, потому что игра начинает задыхаться при подгрузке чанков.</p>
+<p>Оптимальные значения для Java 21 выглядят так:</p>
+<ul>
+<li>4 ГБ (<code>-Xms4G -Xmx4G</code>) для ванильного клиента или лёгкого Fabric с модами оптимизации;</li>
+<li>от 6 до 8 ГБ (<code>-Xms6G -Xmx6G</code> или <code>-Xms8G -Xmx8G</code>) для средних сборок примерно на 50–150 модов;</li>
+<li>от 8 до 10 ГБ для тяжёлых модпаков свыше 200 модов.</li>
+</ul>
+<p>Всегда задавайте <code>-Xms</code> равным <code>-Xmx</code>. Так JVM резервирует нужный объём сразу при старте и не тратит время на расширение кучи посреди игры.</p>
+<h2>Флаги JVM и сборщик мусора</h2>
+<p>Minecraft 1.21 работает на Java 21 LTS, где доступны два проверенных сборщика мусора. Если памяти выделено меньше 8 ГБ или процессор слабый, лучше оставить классический G1GC с флагами Айкара. Он стабильно держит пропускную способность и редко подводит на небольших объёмах ОЗУ.</p>
+<p>При выделенных 8 ГБ и выше имеет смысл попробовать Generational ZGC. Он заметно снижает паузы сборки мусора вплоть до долей миллисекунды, хотя чуть активнее грузит процессор. Пропишите один из вариантов в аргументах запуска лаунчера, подменив <code>8G</code> на свой объём:</p>
+<p>Вариант под Generational ZGC (Java 21, от 8 ГБ ОЗУ):</p>
+<pre><code class="language-text">-Xms8G -Xmx8G -XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+PerfDisableSharedMem
+</code></pre>
+<p>Вариант под G1GC (флаги Айкара, надёжно при любом объёме до 12 ГБ):</p>
+<pre><code class="language-text">-Xms6G -Xmx6G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1
+</code></pre>
+<p>Обязательно проверьте, что профиль запускает именно Java 21 или новее. Флаг <code>-XX:+AlwaysPreTouch</code> заранее выделяет всю запрошенную память при загрузке меню, убирая микрофризы при первом выходе в мир. Если после установки сборки вы ставите только Sodium, прирост будет умеренным. Соберите весь набор сразу, подберите честный лимит ОЗУ под своё железо и сравните плавность кадра на собственной базе.</p>
+<h2>Источники</h2>
+<ul>
+<li>ReytGood, «Top 10 BEST FPS Boost Mods for Minecraft 2026 (1000+ FPS)»: <a href="https://www.youtube.com/watch?v=C1GYZqLL0qs" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=C1GYZqLL0qs</a></li>
+</ul>
+      </article>
+      <footer class="guide-footer">
+        Автор: srakaspotila228 &bull; Сохраните ссылку в закладки — гайд обновляется по этому же адресу.
+      </footer>
+    </div>
+  </main>
+<script>
+document.querySelectorAll('article pre').forEach(function (pre) {
+  var wrap = document.createElement('div');
+  wrap.className = 'code-block';
+  pre.parentNode.insertBefore(wrap, pre);
+  wrap.appendChild(pre);
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-btn';
+  btn.textContent = 'Копировать';
+  btn.addEventListener('click', function () {
+    var text = pre.innerText || pre.textContent || '';
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = 'Скопировано';
+      btn.classList.add('copied');
+      setTimeout(function () {
+        btn.textContent = 'Копировать';
+        btn.classList.remove('copied');
+      }, 1600);
+    }).catch(function () {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Выделено';
+      setTimeout(function () { btn.textContent = 'Копировать'; }, 1600);
+    });
+  });
+  wrap.appendChild(btn);
+});
+</script>
+
+</body>
+</html>

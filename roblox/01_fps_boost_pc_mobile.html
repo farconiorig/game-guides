@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Как поднять FPS и убрать лаги в Roblox на ПК и телефоне — Roblox</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <header class="guide-header">
+        <div class="meta-row">
+          <span class="badge">Roblox</span>
+          <span>⏱ ~5 мин чтения</span>
+          <span>Автор: srakaspotila228</span>
+        </div>
+        <h1>Как поднять FPS и убрать лаги в Roblox на ПК и телефоне</h1>
+      </header>
+      <article class="content">
+<p>Сначала разделите две проблемы. Низкий FPS и высокий пинг ощущаются похоже, но лечатся совершенно по-разному. Тормозит картинка, падают кадры? Не хватает мощности железа. Если же персонажи телепортируются по карте, а удары проходят с задержкой, виновата сеть. Проверить живую частоту кадров на компьютере можно клавишами <code>Shift + F5</code>. Счетчик появится прямо поверх экрана, и вы сразу поймете, помогает ли каждая настройка.</p>
+<h2>Базовые настройки графики и лимит 240 FPS на ПК</h2>
+<p>Раньше игроки ставили сторонние анлокеры, потому что клиент жестко ограничивал картинку на отметке 60 кадров. Теперь это лишнее. В настройках Roblox появился встроенный параметр <code>Maximum Frame Rate</code>, который поднимает потолок до 240 FPS. Дальше 240 клиент все равно не пустит, поскольку к этой частоте привязан внутренний планировщик движка. Откройте меню клавишей <code>Esc</code>, перейдите во вкладку <code>Settings</code> и выставьте значение под частоту своего монитора или сразу 240.</p>
+<p>Ползунок графики лучше не оставлять на автомате. Переведите <code>Graphics Mode</code> в режим <code>Manual</code> и опускайте ползунок вниз, пока кадры не перестанут падать в открытых сценах. Тут есть неприятный компромисс. На слабом ПК с видеокартой вроде GTX 1050 (2 ГБ видеопамяти) снижение графики с 10 до 3 способно поднять FPS с 40-70 до 130 кадров в тяжелом режиме вроде Deepwoken, но дальность прорисовки резко режется. В PvP-играх врага вдалеке становится трудно разглядеть сквозь туман.</p>
+<p>Еще один тихий пожиратель кадров работает на фоне. Программы для записи откатов вроде Medal легко съедают 40-50 FPS на старой видеокарте, даже если вы просто бегаете по карте. Закройте лишние оверлеи, вкладки браузера с видео и программы захвата. Сделайте это до любых правок конфигов.</p>
+<h2>Bloxstrap и новые правила FastFlags</h2>
+<p>Вокруг Bloxstrap до сих пор гуляют устаревшие ролики. Например, автор канала flow на YouTube показывает откат на версию Bloxstrap 2.9.1 и импорт готового текстового файла из архива <code>.rar</code> в своем Discord, чтобы вернуть старые флаги и поднять кадры на GTX 1050 до 120-220 FPS. Повторять эту схему вслепую не стоит.</p>
+<p>Во-первых, скачивать архивы и чужие файлы настроек с незнакомых Discord-серверов опасно для аккаунта. Во-вторых, Roblox внедрил жесткий белый список (allowlist) для локальных FastFlags в <code>ClientAppSettings.json</code>. Любой флаг вне официального списка клиент просто игнорирует, даже если вы откатите лаунчер на старую сборку. По этой же причине разработчики Bloxstrap убрали встроенный редактор FastFlags начиная с версии 2.10.0 и поздних патчей ветки 2.9.</p>
+<p>Работать остались только разрешенные движком флаги рендера и масштабирования. Вы можете задать их вручную в <code>ClientAppSettings.json</code> или использовать безопасные пресеты самого Bloxstrap. Вот минимальный набор флагов из белого списка для проверки производительности:</p>
+<pre><code class="language-json">{
+  &quot;FFlagDebugGraphicsPreferD3D11&quot;: &quot;True&quot;,
+  &quot;FFlagDebugGraphicsPreferVulkan&quot;: &quot;False&quot;,
+  &quot;FFlagDebugGraphicsPreferOpenGL&quot;: &quot;False&quot;,
+  &quot;FIntDebugForceMSAASamples&quot;: &quot;1&quot;,
+  &quot;DFFlagTextureQualityOverrideEnabled&quot;: &quot;True&quot;,
+  &quot;DFIntTextureQualityOverride&quot;: &quot;1&quot;,
+  &quot;DFFlagDebugPauseVoxelizer&quot;: &quot;True&quot;,
+  &quot;DFFlagDisableDPIScale&quot;: &quot;True&quot;
+}
+</code></pre>
+<p>Переключайте API между DirectX 11, Vulkan и OpenGL по очереди, сверяя кадры через <code>Shift + F5</code>. На части карт AMD выигрывает Vulkan. Зато на большинстве систем Windows стабильнее D3D11. Параметр <code>FIntDebugForceMSAASamples</code> со значением <code>1</code> отключает лишнее сглаживание краев, тогда как <code>4</code> или <code>8</code> добавляют плавности за счет нагрузки на видеочип. А <code>DFIntTextureQualityOverride</code> на <code>1</code> экономит видеопамять, тогда как <code>3</code> возвращает четкие текстуры.</p>
+<h2>Чистка кэша и снижение пинга на компьютере</h2>
+<p>Засоренный кэш напрямую пинг не лечит. Зато он часто вызывает микрофризы, вылеты и бесконечную загрузку карт, поскольку клиент спотыкается о битые временные файлы. Чистка занимает пару минут. Пароли она не трогает.</p>
+<ol>
+<li>Полностью закройте Roblox. Откройте диспетчер задач сочетанием <code>Ctrl + Shift + Esc</code> и завершите все процессы игры.</li>
+<li>Нажмите <code>Win + R</code>, введите <code>%temp%</code> и удалите папки с названием Roblox. Файлы, которые система не дает стереть, просто пропустите.</li>
+<li>Снова откройте <code>Win + R</code>, перейдите в <code>%localappdata%</code> и откройте папку <code>Roblox</code>. Очистите содержимое каталога с временным кэшем и очистите корзину.</li>
+</ol>
+<p>С пингом работают только сетевые шаги. Кабель надежнее Wi-Fi! Он почти убирает потерю пакетов из-за помех. Перед матчем закройте торренты, демонстрацию экрана в Discord и видео в браузере. Если маршрутизация начала сбоить, запустите командную строку от администратора и выполните <code>ipconfig /flushdns</code>. Ну и берите серверы ближе к дому. Игра на другом континенте гарантирует высокий пинг при любом интернете.</p>
+<h2>Ускорение Roblox на Android и iPhone</h2>
+<p>На смартфоне все проще. Главная проблема здесь связана не с флагами, а с перегревом и нехваткой памяти. Внутри любого режима нажмите иконку Roblox в левом верхнем углу, перейдите в <code>Settings</code>, переключите <code>Graphics Mode</code> на <code>Manual</code> и опустите ползунок качества ближе к минимуму. Так процессор греется слабее. Он реже сбрасывает частоты.</p>
+<p>Обязательно выключите режим энергосбережения на телефоне. И Battery Saver на Android, и Low Power Mode на iOS намеренно душат производительность чипа ради заряда, превращая игру в слайд-шоу. Закройте тяжелые приложения в фоне, чтобы освободить оперативку, и держите свободными хотя бы 10 процентов хранилища для файла подкачки.</p>
+<p>Кэш чистится по-разному. Владельцы Android открывают настройки системы, находят Roblox в списке приложений, заходят в раздел памяти и жмут «Очистить кэш» (<code>Clear Cache</code>). Кнопку «Очистить данные» (<code>Clear Data</code>) не трогайте! Иначе вы сбросите вход в аккаунт и все локальные настройки. На iPhone отдельной кнопки для кэша нет, поэтому выручает сгружение: перейдите в «Настройки», далее «Основные», откройте «Хранилище iPhone», выберите Roblox и нажмите «Сгрузить приложение» (<code>Offload App</code>), после чего установите его обратно. Профиль сохранится. Временный мусор пропадет.</p>
+<p>Проверить результат проще всего там же, где раньше тормозило. Отключите запись, почистите кэш, поставьте ручную графику и посмотрите, пропали ли просадки в открытой локации.</p>
+<h2>Источники</h2>
+<ul>
+<li>flow. «The only way to use fast flags on bloxstrap in 2026. | FPS BOOST + SETTINGS». YouTube: <a href="https://www.youtube.com/watch?v=YjaKrZGBHoA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=YjaKrZGBHoA</a></li>
+</ul>
+      </article>
+      <footer class="guide-footer">
+        Автор: srakaspotila228 &bull; Сохраните ссылку в закладки — гайд обновляется по этому же адресу.
+      </footer>
+    </div>
+  </main>
+<script>
+document.querySelectorAll('article pre').forEach(function (pre) {
+  var wrap = document.createElement('div');
+  wrap.className = 'code-block';
+  pre.parentNode.insertBefore(wrap, pre);
+  wrap.appendChild(pre);
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-btn';
+  btn.textContent = 'Копировать';
+  btn.addEventListener('click', function () {
+    var text = pre.innerText || pre.textContent || '';
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = 'Скопировано';
+      btn.classList.add('copied');
+      setTimeout(function () {
+        btn.textContent = 'Копировать';
+        btn.classList.remove('copied');
+      }, 1600);
+    }).catch(function () {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = 'Выделено';
+      setTimeout(function () { btn.textContent = 'Копировать'; }, 1600);
+    });
+  });
+  wrap.appendChild(btn);
+});
+</script>
+
+</body>
+</html>
